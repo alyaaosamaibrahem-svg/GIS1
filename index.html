@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>بنرات مائية متحركة - Carousel</title>
+  <style>
+    :root {
+      --primary: #0B4F8C;
+      --secondary: #1E88E5;
+      --accent: #00A6A8;
+      --light: #BFE8FF;
+      --text: #1A2A47;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #fff; font-family: system-ui, Arial; direction: rtl; }
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    .slide {
+      position: absolute; inset: 0;
+      opacity: 0; transform: translateX(100%);
+      transition: all .8s ease;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 20px;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-align: right;
+      z-index: 0;
+    }
+    /* طبقة تعتيم لضمان وضوح النص فوق الخلفيات */
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 1;
+    }
+    .slide.active {
+      opacity: 1; transform: translateX(0);
+    }
+    .slide .content {
+      max-width: 60%;
+      padding: 20px;
+      z-index: 2;
+      text-shadow: 0 2px 6px rgba(0,0,0,.25);
+      position: relative;
+    }
+    .slide h2 { margin: 0 0 6px; font-size: 2rem; }
+    .slide p { margin: 0; font-size: 1rem; opacity: .95; }
+
+    /* الخلفيات المخصصة لكل شريحة */
+    .slide.s1 { background-image: url('https://myradar.com/static/sat-319234e41547f113dc57a79667075245.png'); }
+    .slide.s2 { background-image: url('https://i.pinimg.com/736x/d0/1f/11/d01f11e1f05f98be19eabd72b2e455db.jpg'); }
+    .slide.s3 { background-image: url('https://technology.esa.int/upload/media/Sl2cID_61e9716c56400.jpg'); }
+    .slide.s4 { background-image: url('https://www.hrfpail.com/storage/uploads/images/202308/16/1692170938_DFo5QBHaAi.jpg'); }
+    .slide.s5 { background-image: url('https://myradar.com/static/sat-319234e41547f113dc57a79667075245.png'); }
+    .slide.s6 { background-image: url('https://i.pinimg.com/736x/d0/1f/11/d01f11e1f05f98be19eabd72b2e455db.jpg'); }
+
+    /* شعار */
+    .logo {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      height: 78px;
+      width: auto;
+      z-index: 3;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.25));
+    }
+
+    .wave, .wave2 {
+      position: absolute;
+      left: -5%; width: 110%; height: 180px;
+      bottom: -40px;
+      opacity: .6;
+      transform: translateZ(0);
+    }
+    .wave { fill: #fff; animation: drift 8s linear infinite; }
+    .wave2 { fill: var(--accent); opacity: .4; animation: drift2 12s linear infinite; }
+
+    @keyframes drift { 0%{ transform: translateX(0);} 100%{ transform: translateX(-60%);} }
+    @keyframes drift2 { 0%{ transform: translateX(0);} 100%{ transform: translateX(-90%);} }
+
+    /* أزرار التحكم */
+    .controls {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      display: inline-flex;
+      gap: 8px;
+      z-index: 4;
+    }
+    .control-btn {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(0,0,0,.55);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .control-btn:hover { background: rgba(0,0,0,.75); }
+    .control-btn:focus { outline: 2px solid #fff; outline-offset: 2px; }
+
+    @media (max-width: 800px) {
+      .slide { transform: translateX(0); }
+      .slide.active { opacity: 1; transform: translateX(0); }
+      .slide .content { max-width: 90%; text-align: right; }
+      .slide h2 { font-size: 1.5rem; }
+      .logo { height: 60px; right: 10px; top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel" aria-label="بنرات مائية متعددة الحركة">
+    <!-- الشريحة 1 -->
+    <section class="slide s1 active" aria-label="الشريحة 1">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>المياه الوطنية</h2>
+        <p>خدمات المياه المستدامة وجودة عالية للمجتمع</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C200,180 400,60 600,120 C800,180 1000,60 1200,120 L1200,200 L0,200Z"></path>
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,140 C260,200 420,60 600,140 C780,220 940,60 1200,140 L1200,200 L0,200Z"></path>
+      </svg>
+    </section>
+
+    <!-- الشريحة 2 -->
+    <section class="slide s2" aria-label="الشريحة 2">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>الجودة والموثوقية</h2>
+        <p>إمدادات آمنة وموثوقة على مدار الساعة</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C200,180 400,60 600,120 C800,180 1000,60 1200,120 L1200,200 L0,200Z" fill="#fff"/>
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,150 C220,210 420,90 600,150 C780,210 980,90 1200,150 L1200,200 L0,200Z" fill="#00A6A8" opacity=".45"/>
+      </svg>
+    </section>
+
+    <!-- الشريحة 3 -->
+    <section class="slide s3" aria-label="الشريحة 3">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>مشروعات التوسع</h2>
+        <p>توسيع الشبكات وتحسين الخدمات في المجتمع</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,110 C200,170 400,50 600,110 C800,170 1000,50 1200,110 L1200,200 L0,200Z" fill="#fff" />
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,130 C220,190 420,70 600,130 C780,190 980,70 1200,130 L1200,200 L0,200Z" fill="#00A6A8" opacity=".4"/>
+      </svg>
+    </section>
+
+    <!-- الشريحة 4 -->
+    <section class="slide s4" aria-label="الشريحة 4">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>المبادرات البيئية</h2>
+        <p>حماية الموارد المائية والبيئة للمستقبل</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C200,180 400,60 600,120 L1200,200 L0,200Z" fill="#fff"/>
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,140 C260,200 420,60 600,140 C780,220 940,60 1200,140 L1200,200 L0,200Z" fill="#00A6A8" opacity=".4"/>
+      </svg>
+    </section>
+
+    <!-- الشريحة 5 (تكرار الصورة 1) -->
+    <section class="slide s5" aria-label="الشريحة 5">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>الابتكار والتقنية</h2>
+        <p>استخدام أحدث التقنيات لضمان كفاءة الشبكة</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C200,180 400,60 600,120 C800,180 1000,60 1200,120 L1200,200 L0,200Z" fill="#fff"/>
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,150 C220,210 420,90 600,150 C780,210 980,90 1200,150 L1200,200 L0,200Z" fill="#00A6A8" opacity=".4"/>
+      </svg>
+    </section>
+
+    <!-- الشريحة 6 (تكرار الصورة 2) -->
+    <section class="slide s6" aria-label="الشريحة 6">
+      <img class="logo" src="https://www.nwc.com.sa/AR/MediaCenter/PublishingImages/%D8%B4%D8%A9_%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D9%8A.png" alt="شعار الشركة">
+      <div class="content">
+        <h2>التواصل والدعم</h2>
+        <p>دعم فني وخدمة عملاء على مدار الساعة</p>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C200,180 400,60 600,120 C800,180 1000,60 1200,120 L1200,200 L0,200Z" fill="#fff"/>
+      </svg>
+      <svg class="wave2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,140 C260,200 420,60 600,140 C780,220 940,60 1200,140 L1200,200 L0,200Z" fill="#00A6A8" opacity=".4"/>
+      </svg>
+    </section>
+
+    <!-- أزرار التحكم -->
+    <div class="controls" aria-label="أدوات التبديل">
+      <button id="prevBtn" class="control-btn" aria-label="الشريحة السابقة">السابق</button>
+      <button id="playPauseBtn" class="control-btn" aria-label="تشغيل/إيقاف">إيقاف</button>
+      <button id="nextBtn" class="control-btn" aria-label="الشريحة التالية">التالي</button>
+    </div>
+  </div>
+
+  <script>
+    // Carousel: تلقائياً بتبديل الشرائح كل 6 ثواني
+    (function(){
+      const slides = document.querySelectorAll('.slide');
+      let idx = 0;
+      const total = slides.length;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+
+      let timerId = null;
+      let isPlaying = true;
+
+      function show(i){
+        slides.forEach((s, k) => s.classList.toggle('active', k===i));
+      }
+
+      function next(){
+        idx = (idx + 1) % total;
+        show(idx);
+      }
+
+      function prev(){
+        idx = (idx - 1 + total) % total;
+        show(idx);
+      }
+
+      function start(){
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(next, 6000);
+        isPlaying = true;
+        playPauseBtn.textContent = 'إيقاف';
+      }
+
+      function pause(){
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        isPlaying = false;
+        playPauseBtn.textContent = 'تشغيل';
+      }
+
+      // Initialize
+      show(idx);
+      start();
+
+      // Controls
+      nextBtn.addEventListener('click', () => { next(); start(); });
+      prevBtn.addEventListener('click', () => { prev(); start(); });
+      playPauseBtn.addEventListener('click', () => {
+        if (isPlaying) pause(); else start();
+      });
+
+      // Keyboard navigation (اختياري)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { next(); start(); }
+        else if (e.key === 'ArrowLeft') { prev(); start(); }
+        else if (e.key === ' ') { // space
+          e.preventDefault();
+          if (isPlaying) pause(); else start();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
